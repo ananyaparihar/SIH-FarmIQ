@@ -142,3 +142,6 @@ export async function predictProduce(
     await response.json()
   ) as PredictResponse;
 }
+export function wakeBackend() {
+  fetch(`${API_BASE}/`, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+}
